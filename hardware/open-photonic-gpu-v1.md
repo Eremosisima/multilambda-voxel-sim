@@ -145,3 +145,12 @@ La electrónica se restringe a funciones de borde: alimentación, gestión térm
 
 ---
 *Versión 0.2 — Borrador conceptual orientado a cómputo y memoria predominantemente ópticos. Contribuciones bienvenidas.*
+
+## Nota de interpretación: plataforma polimérica primaria (con alternativa de base de silicio)
+
+El diseño primario es **polímero**:
+- Módulo OEM Brush (H1) con membranas poliméricas (SU-8, PDMS, PVDF/ITO) en micro-cavidades, lámina plegada en acordeón, aletas poliméricas.
+- Guías de onda poliméricas (PMMA, poliestireno, Zeonex/Topas, fluorocarbohidratos) — pérdidas aceptables 0.1–1 dB/cm en C-band.
+- Memorias polyméricas: M1 = PCM orgánicos (diaryleténico, spiropirano, DASA — materiales estándar, no propietarios).
+
+La **base de silicio** corresponde al transductor (FPGA silicón + serdes) y a las estrategias membrane-stack (G2, G3, H3): plataformas SiN/SiPh (esponas dieléctricas conocidas: SiN/SiO2/TiO2) como alternativa abierta.

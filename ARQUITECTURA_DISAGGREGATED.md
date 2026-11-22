@@ -368,3 +368,13 @@ El Nivel 1 (transceptor PCIe) incluye una matriz de conmutación óptica interna
 - Función: autodiagnóstico de BER/potencia sin tanque; calibración del PID y Bit-Slicing antes de conexión de módulo; emulación de hardware (HIL) para OpenCL/OpenVINO.
 - Blindaje prior art: desacoplamiento de protocolo (transceptores estándar injecting PAM-4), cross-loopback con atenuación simulada, multiplexación de roles (CXL + OpenCL + OpenVINO).
 Ver `hardware/OPGPU_TX_V1.md` (secciones 4–6).
+
+
+## Nota de interpretación: plataforma polimérica primaria (con alternativa de base de silicio)
+
+El diseño primario es **polímero**:
+- Módulo OEM Brush (H1) con membranas poliméricas (SU-8, PDMS, PVDF/ITO) en micro-cavidades, lámina plegada en acordeón, aletas poliméricas.
+- Guías de onda poliméricas (PMMA, poliestireno, Zeonex/Topas, fluorocarbohidratos) — pérdidas aceptables 0.1–1 dB/cm en C-band.
+- Memorias polyméricas: M1 = PCM orgánicos (diaryleténico, spiropirano, DASA — materiales estándar, no propietarios).
+
+La **base de silicio** corresponde al transductor (FPGA silicón + serdes) y a las estrategias membrane-stack (G2, G3, H3): plataformas SiN/SiPh (esponas dieléctricas conocidas: SiN/SiO2/TiO2) como alternativa abierta.
