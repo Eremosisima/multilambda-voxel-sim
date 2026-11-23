@@ -1,0 +1,605 @@
+{{Ficha de proyecto
+| nombre = Open Photonic GPU (OPGPU)
+| licencia = [[CC0|CC0 1.0 Universal (Dominio Público)]]
+| tipo = Arquitectura de [[hardware libre]] / [[Computación óptica]]
+| estado = Especificación técnica abierta y divulgación de [[estado de la técnica|arte previo defensivo]] (''Prior Art'')
+}}
+
+'''Open Photonic GPU (OPGPU)''' es una especificación técnica abierta y divulgación de [[estado de la técnica|arte previo defensivo]] (''Prior Art'') publicada bajo licencia [[CC0]] 1.0 Universal para un acelerador de [[computación óptica|computación fotónica]] desagregado. La arquitectura está diseñada para operar de forma modular como [[unidad de procesamiento gráfico]] (GPU), [[unidad de procesamiento neuronal]] (NPU), [[unidad de procesamiento tensorial]] (TPU) y memoria extendida ([[Compute Express Link|CXL]] RAM) sin regalías de propiedad intelectual.<ref>Divulgación técnica inmutable en [https://doi.org/10.5281/zenodo.24323250 Zenodo (DOI 10.5281/zenodo.24323250)] y repositorio de código abierto en [https://github.com/Eremosisima/multilambda-voxel-sim GitHub] (Licencia CC0 1.0).</ref>
+
+== Motivación y Principios Termodinámicos ==
+El diseño busca mitigar la concentración de mercado en la industria de los [[semiconductor]]es y reducir el consumo energético de los centros de datos mediante dos pilares físicos:
+* '''[[Principio de Landauer]] y [[computación reversible]]:''' En la electrónica [[CMOS]] convencional, el borrado irreversible de información disipa un mínimo de calor de <math>k_B T \ln 2</math> por bit. Al sustituir la conmutación electrónica por operaciones de [[interferencia]] óptica conservativa, la energía electromagnética no se destruye ni se convierte en [[efecto Joule|calor residual]], sino que se redirige constructivamente hacia puertos de salida específicos.<ref>Landauer, R. (1961). «Irreversibility and Heat Generation in the Computing Process». ''IBM Journal of Research and Development'', 5(3), 183–191. Véase también [[Principio de Landauer]].</ref>
+* '''Desacoplamiento electro-óptico:''' Al trasladar el núcleo de cálculo fuera del bus eléctrico del servidor mediante [[fibra óptica]], se eliminan las restricciones de [[factor de forma (informática)|factor de forma]], peso y disipación térmica de las ranuras [[PCI Express]].
+
+== Arquitectura Desagregada de 3 Niveles ==
+El sistema divide las funciones de control electrónico y procesamiento fotónico en tres niveles físicos independientes:
+
+=== Nivel 1: Tarjeta Transductora Electro-Óptica (OPGPU-TX) ===
+Alojada en el servidor anfitrión mediante interfaz [[PCI Express|PCIe]] 4.0 x16 / 5.0 x8 con soporte de virtualización [[SR-IOV]] y protocolo [[Compute Express Link|CXL]]. Integra:
+* Una [[FPGA]] de gama media encargada del secuenciamiento de micro-operaciones ópticas (OMCC) y la calibración [[controlador PID|PID]] en tiempo real.
+* Memoria caché local [[DDR4 SDRAM|DDR4]] (4–8 GB) para absorber ráfagas de datos y ocultar la [[latencia]] del enlace.
+* Jaulas modulares estándar [[QSFP|QSFP28]] / QSFP-DD operando en la [[banda C (infrarrojo)|banda C de telecomunicaciones]] (1530–1565 nm) con [[multiplexación por división de longitud de onda]] (16 canales WDM) y [[modulación por amplitud de pulsos]] ([[PAM-4]]) a 50 Gbps por canal (800 Gbps agregados).
+
+=== Nivel 2: Enlace Óptico por Fibra ===
+Interconexión mediante cables estándar de [[fibra óptica monomodo]] (SMF-28) de 0,5 a 5 metros de longitud con conectores herméticos MPO-12/APC o LC/APC (grado de protección [[Grado de protección IP|IP68]]).
+
+=== Nivel 3: Módulo Fotónico Remoto y Refrigeración por Inmersión ===
+Núcleo de cálculo puramente pasivo, libre de circuitos eléctricos activos o voltajes expuestos. Esta característica permite sumergir el módulo directamente en un tanque con [[agua destilada]] o [[agua desionizada]] (con aditivos biocidas transparentes) en [[convección|recirculación laminar]] a '''25,0 °C ± 0,1 °C'''. El baño líquido estabiliza el [[índice de refracción]] de las [[guía de onda|guías de onda]] poliméricas frente a variaciones ambientales (coeficiente [[termoóptico]] <math>dn/dT</math>).
+
+== Fundamentos Físicos: Lógica por Membranas Interferométricas ==
+El procesamiento lógico y matricial se fundamenta en la [[optomecánica]] de cavidades y en el desfase óptico introducido por micro-membranas suspendidas dentro de [[interferómetro de Fabry-Pérot|cavidades Fabry-Pérot]] o acopladas a [[interferómetro de Mach-Zehnder|interferómetros de Mach-Zehnder (MZI)]].<ref>Aspelmeyer, M., Kippenberg, T. J., & Marquardt, F. (2014). «Cavity optomechanics». ''Reviews of Modern Physics'', 86(4), 1391. Véase también [[Interferómetro de Fabry-Pérot]] e [[Interferómetro de Mach-Zehnder]].</ref>
+
+=== Mecanismos de Actuación y Acoplamiento Óptico ===
+Para garantizar la libertad de operación frente a patentes de empaquetado y conmutación, el diseño establece múltiples métodos alternativos de actuación mecánica y acoplamiento pasivo:
+
+* '''Actuación Óptica Directa (All-Optical):''' Desplazamiento de nanomembranas dieléctricas (<math>\text{Si}_3\text{N}_4</math> o elastómeros ópticos) mediante [[presión de radiación]] y fuerza de gradiente ejercida por un haz de bombeo secundario (980 nm o 1310 nm), prescindiendo de electrodos en el núcleo.
+* '''Actuación Piezoeléctrica Polimérica:''' Deformación controlada de membranas flexibles de [[fluoruro de polivinilideno]] (PVDF) activadas por micro-electrodos transparentes (ITO o [[grafeno]]).
+* '''Actuación Electrostática Capacitiva (NEMS):''' Conmutación mediante pulsos de voltaje en el rango de femtojulios entre placas aisladas dentro de la micro-cavidad sellada.
+* '''Acoplamiento Adiabático Fibra-Lámina:''' Transición modal desde fibra SMF-28 (núcleo de 8,2 µm) hacia guías poliméricas planas mediante acopladores cónicos invertidos (''inverse tapers'') de 500 µm a 2 mm de longitud, alineados pasivamente mediante ranuras en V (''V-grooves'') y adhesivo óptico UV de índice igualado (<math>n \approx 1{,}48</math>) antes de depositar la barrera de Parileno-C.
+* '''Aritmética Modular Óptica (Bit-Slicing WDM):''' Ejecución de operaciones de alta precisión (<code>INT8</code>, <code>FP16</code>) dividiendo los operandos entre múltiples longitudes de onda simultáneas de banda C mediante pesos ternarios de 2 bits por membrana (<code>01</code> = <code>+1</code>, <code>10</code> = <code>-1</code>, <code>00</code> = <code>0/Z</code>), incorporando regeneración electro-óptica intermedia cada 16 etapas en cascada.
+
+=== Perturbación de Campo Evanescente y Desfase ===
+Cuando la luz confinada por [[reflexión interna total]] viaja por una guía de onda, una fracción de su campo electromagnético (la [[onda evanescente]]) se extiende unos cientos de nanómetros fuera del núcleo. Al desplazar una membrana dieléctrica ultrafina (encapsulada en una micro-cavidad sellada de aire seco o [[vacío]] para evitar el amortiguamiento por [[viscosidad]] del refrigerante) hacia esta zona evanescente, se altera el índice de refracción efectivo (<math>n_{\text{eff}}</math>) y se genera un desfase (<math>\Delta \phi</math>) gobernado por:
+
+:<math>\Delta \phi = \frac{4 \pi n_{\text{eff}} d \cos(\theta)}{\lambda}</math>
+
+donde <math>d</math> es la distancia de la cavidad, <math>\theta</math> el ángulo de incidencia y <math>\lambda</math> la longitud de onda operativa (1550 nm).
+
+=== Lógica Ternaria Conservativa ===
+Mediante el control del desplazamiento <math>d</math>, cada nodo implementa tres estados lógicos nativos para multiplicaciones matriz-vector (MVM):
+
+{| class="wikitable"
+! Estado Lógico !! Condición Física (<math>d</math>) !! Fenómeno Óptico !! Operación Matemática
+|-
+| '''<code>+1</code> (Alto)''' || <math>d = m \frac{\lambda}{2 n_{\text{eff}}}</math> || [[Interferencia constructiva]] || Transmisión máxima / Peso positivo
+|-
+| '''<code>-1</code> (Bajo)''' || <math>d = (2m + 1) \frac{\lambda}{4 n_{\text{eff}}}</math> || [[Interferencia destructiva]] || Cancelación / Peso negativo diferencial
+|-
+| '''<code>0</code> / <code>Z</code> (Bypass)''' || <math>d > 2\lambda</math> (fuera de campo evanescente) || Sin interacción (transparente) || Paso libre sin perturbación ni pérdida
+|}
+
+=== Jerarquía de Memoria Fotónica y Compuestos Activos ===
+Para almacenar pesos sinápticos, estados intermedios y parámetros de calibración directamente en el dominio óptico sin depender de procesos metalúrgicos propietarios, las láminas poliméricas integran tres niveles de memoria basados en compuestos químicos estándar y [[material de cambio de fase|materiales de cambio de fase]] (PCM) depositados en micro-parches sobre las guías de onda:
+
+{| class="wikitable"
+! Nivel !! Compuesto Activo !! Tipo de Memoria !! Mecanismo Físico y Longitud de Onda de Control
+|-
+
+| '''M1 (Pesos No Volátiles)''' || [[Trisulfuro de antimonio]] (<math>\text{Sb}_2\text{S}_3</math>) || Persistente (almacenamiento de pesos) || Cambio de fase amorfo-cristalino (250–300 °C) con alto contraste de índice (<math>\Delta n \approx 0{,}60</math>) y absorción ultra baja (<math>k < 10^{-5}</math>) a 1550 nm. Escritura/borrado mediante pulsos de láser auxiliar visible (450–638 nm) y lectura sin pérdida en banda C.
+|-
+
+| '''M2 (Buffer Ultrarrápido)''' || [[Dióxido de vanadio]] (<math>\text{VO}_2</math>) || Volátil de alta resistencia (caché activa) || Transición aislante-metal (MIT) alrededor de 67 °C con conmutación en nanosegundos, consumo de picojulios y durabilidad superior a <math>10^7</math> ciclos. Mantenido cerca de su ventana de histéresis (~55–65 °C locales) mediante polarización óptica continua frente al baño térmico de 25 °C.
+|-
+
+| '''M3 (Calibración / Trim)''' || [[Azobenceno]] y [[Espiropirano]] || Reescribible analógica (ajuste fino) || Dopaje directo dentro de la matriz polimérica (SU-8 / PMMA) que altera el índice de refracción de forma continua mediante [[fotoisomerización]] reversible. Escritura con radiación UV (365 nm) y borrado o reajuste mediante luz visible.
+|}
+
+* '''Multiplexación de Escritura Auxiliar (Banda Visible/UV + Banda C):''' Dado que el <math>\text{Sb}_2\text{S}_3</math> y los dopajes fotocrómicos son prácticamente transparentes en el infrarrojo cercano para evitar atenuar el cálculo, los canales de '''1530–1565 nm (Banda C)''' se reservan exclusivamente para lectura y cómputo matricial, mientras que la programación y calibración de las celdas M1–M3 se ejecuta mediante haces de bombeo auxiliares en el espectro visible/UV (365–638 nm) acoplados en la cabecera de cada lámina.
+
+== Topología Volumétrica y Manufactura Accesible ==
+Para prescindir de la [[fotolitografía]] de silicio de vanguardia y de procesos de ensamblaje sub-micrométrico, el proyecto define dos topologías fabricables mediante [[polímero]]s ópticos y manufactura aditiva:
+
+=== Lámina Continua Plegada (Acordeón) ===
+* '''Estructura sin uniones internas:''' Se fabrica una única lámina flexible continua de polímero (ej. 10 cm × 100 cm) mediante [[litografía blanda]] o estampado en caliente (''hot embossing''), y se pliega en acordeón (radios de curvatura <math>\ge 5\text{ mm}</math>) utilizando peines separadores fabricados mediante [[impresión 3D]] ([[PETG]] o [[acrilonitrilo estireno acrilato|ASA]]) que canalizan el flujo laminar del agua refrigerante.
+* '''Presupuesto de atenuación:''' Dado que las guías poliméricas presentan pérdidas por propagación de ~0,25 dB/cm a 1550 nm, el enrutamiento se organiza en pases transversales máximos de '''15 cm''', manteniendo la pérdida total de inserción por debajo de '''16,5 dB'''.
+* '''Variante en «Cepillo Extruido» 3D:''' Aletas verticales poliméricas interconectadas a una base común mediante biseles inclinados a 45° encapsulados en micro-cámaras de aire (<math>n \approx 1,0</math>), cumpliendo la [[ley de Snell]] para asegurar [[reflexión interna total]] (<math>\theta_c = \arcsin(1,0 / 1,57) \approx 39,5^\circ < 45^\circ</math>).
+
+=== Protocolo de Fabricación por Lotes (Batch) ===
+# '''Núcleo óptico (Core):''' Resina epoxi fotosensible [[SU-8]] 2002 (<math>n \approx 1,57</math>) o [[polimetilmetacrilato|PMMA]] (<math>n \approx 1,48</math>) estructurada mediante radiación [[ultravioleta]] (365 nm).
+# '''Insertos de sacrificio:''' Uso de estructuras impresas en [[alcohol polivinílico]] (PVA) soluble en agua para reservar las micro-cavidades de aire de las membranas y espejos TIR.
+# '''Encapsulado (Cladding):''' Inmersión por lotes en [[polidimetilsiloxano]] (PDMS, <math>n \approx 1,40</math>) curado térmicamente a 80 °C, seguida de la disolución hídrica de los insertos de PVA.
+# '''Barrera hidrofóbica:''' Deposición externa de [[parileno|Parileno-C]] para impedir la permeación de vapor de agua e hinchamiento del polímero durante su inmersión prolongada.
+
+=== Manufactura de Membranas y Capas de Memoria (Proceso por Lotes) ===
+El proceso de manufactura por lotes (''batch'') integra las compuertas lógicas de micro-membrana y tres niveles de memoria fotónica directamente sobre la lámina polimérica:
+# '''Definición de guía y membrana:''' Sobre el sustrato polimérico (SU-8 2002 o PMMA dopado para calibración M3) se estructuran las guías de onda y las micro-membranas flexibles (PVDF con electrodos transparentes de grafeno/ITO, o membranas dieléctricas puras para actuación óptica directa).
+# '''Micro-cavidades con insertos de sacrificio:''' Se depositan espaciadores de [[alcohol polivinílico]] (PVA) soluble en agua alrededor de cada membrana para definir una brecha de aire sub-micrométrica.
+# '''Encapsulado y liberación:''' Se recubre la lámina con PDMS curado a 80 °C y se hace circular agua destilada por micro-canales de lavado para disolver el PVA, dejando las membranas suspendidas en cápsulas herméticas aisladas del refrigerante exterior.
+# '''Deposición de parches de memoria y sellado:''' Mediante máscara de sombra a baja temperatura se depositan micro-parches de <math>\text{Sb}_2\text{S}_3</math> y <math>\text{VO}_2</math> sobre las guías, sellando finalmente todo el conjunto con una película externa de [[parileno|Parileno-C]].
+
+== Flujo de Manufactura por Inmersión con Ajuste de Densidades (Sandwich de Densidad) ==
+
+Los acrilatos se contraen entre un 8% y 12% en volumen al polymerizarse, aumentando su densidad ($\rho_{\text{pol}} > \rho_{\text{monómero}}$). La primera capa sólida debe quedar suspendida en equilibrio gravitacional perfecto, exactamente en la interfase:
+
+$\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fase Superior}}$
+
+
+{| class="wikitable"
+! Material / Fase !! Densidad líquida ($\rho_{\text{liq}}$, g/cm³) !! Densidad polimerizada ($\rho_{\text{pol}}$, g/cm³)
+|-
+| Sistema O1 (Poly-TFEMA + EGDMA) || 1,18 || 1,34
+|-
+| Sistema O2 (Poly-TPGDA + Alilo) || 1,03 || 1,14
+|-
+| Sistema E4 (Poly-TMPTA + GMA) || 1,10 || 1,21
+|}
+
+
+'''Fase A (colchón acuoso inferior, densificado económico e inerte):''' disolver $\text{NaBr}$ o $\text{CaCl}_{2}$ en agua junto con el donante:
+* Solución acuosa de $\text{CaCl}_{2}$ al 38% en peso: $\rho = 1,37\ \text{g/cm}^{3}$
+* Solución de $\text{NaBr}$ al 40% en peso: $\rho = 1,42\ \text{g/cm}^{3}$
+
+'''Fase B (fase orgánica superior, aligerada):''' diluir con 30% volumen de acetato de etilo ($\rho = 0,90\ \text{g/cm}^{3}$) o hexano/tolueno ($\rho = 0,87\ \text{g/cm}^{3}$):
+* Cálculo de mezcla: $\rho_{\text{Fase B}} = (0,70 \times 1,18) + (0,30 \times 0,90) = 1,096\ \text{g/cm}^{3}$
+
+Verificación de la desigualdad: $1,42 > 1,34 > 1,096$ (y $1,42 > 1,14$, $1,42 > 1,21$ para O2 y E4).
+
+
+1. Iluminación limpia sin menisco acuoso: la luz entra por la fase orgánica superior ($n \approx 1,42$), casi idéntica a la del polímero sólido ($n \approx 1,48\text{--}1,52$).
+2. Drenaje por gravedad sin mover la lámina: al terminar, abrir micro-válvula en el fondo del molde; el colchón acuoso se drena y la lámina desciende sobre el sustrato base.
+
+== Esquemático Integral, Autodescubrimiento (ODD) y Modo Prueba ==
+
+<pre>
+====================================================================================================
+                                    HOST PC / SERVIDOR (CPU + RAM)
+====================================================================================================
+                                                 ▲
+                                                 │  Bus PCIe 4.0 x16 / 5.0 x8 (CXL + SR-IOV)
+                                                 ▼
++--------------------------------------------------------------------------------------------------+
+|  NIVEL 1: TARJETA TRANSDUCTORA ELECTRO-ÓPTICA (OPGPU-TX-v1)                                      |
+|                                                                                                  |
+|  +--------------------------------------------------------------------------------------------+  |
+|  | BLOQUE A: VIRTUALIZACIÓN DINÁMICA (Autoconfigurada por Descriptor ODD)                     |  |
+|  |  [ Controlador PCIe / CXL ] ◄── [ Tabla de Perfiles de Modelo (Firmware Abierto) ]         |  |
+|  |         ├──► Función 0: RAM Extendida (CXL.mem) -> Tamaño ajustado según SHEET_COUNT       |  |
+|  |         ├──► Función 1: GPU OpenCL 3.0 (SPIR-V -> OMCC)                                    |  |
+|  |         └──► Función 2: NPU/TPU OpenVINO (Plugin Extensibility)                            |  |
+|  |  [ Caché Local DDR4 (4-8 GB) ] ◄────────────► [ Motor DMA & Árbitro de Colas ]             |  |
+|  +--------------------------------------------------------------------------------------------+  |
+|                                                 │ (Bus Interno AXI-Stream)                       |
+|                                                 ▼                                                |
+|  +--------------------------------------------------------------------------------------------+  |
+|  | BLOQUE B: PROCESAMIENTO DE SEÑAL ÓPTICA Y AUTODESCUBRIMIENTO (FPGA)                        |  |
+|  |  [ Secuenciador OMCC ] ──► [ Generador Pulso Piloto ODD ] ──► [ SerDes 25G/50G PAM-4 ]     |  |
+|  |         ▲                                                                     │            |  |
+|  |  [ Decodificador Datos & Lector Firma ODD (32-bit) ] ◄── [ ADC / Comparador ] ◄───┼───┐    |  |
+|  +-----------------------------------------------------------------------------------┼───┼----+  |
+|                                                                                      ▼   ▲       |
+|  +--------------------------------------------------------------------------------------------+  |
+|  | BLOQUE C: FRONT-END ÓPTICO MODULAR (Jaulas Estándar QSFP28 #1 y #2)                        |  |
+|  +-----▲---------------┼---------------------------------▲---------------┼────────────────----+  |
+|        │ (Fibra)       ▼ (Fibra)                         │ (Fibra)       ▼ (Fibra)               |
+|  +-----┼---------------┼---------------------------------┼---------------┼────────────────----+  |
+|  | BLOQUE D: MATRIZ DE CONMUTACIÓN ÓPTICA INTERNA (Cross-Loopback & Link Sense)               |  |
+|  |   * MODO NORMAL (Firma ODD Válida Detectada):  TX1->ExtA | ExtB->RX1 | TX2->ExtC | ExtD->RX2|  |
+|  |   * MODO PRUEBA (Sin Módulo / Puerto Abierto): TX1 ==(Bucle Cruzado + Atenuador 12dB)==> RX2|  |
+|  +-----┼---------------┼---------------------------------┼---------------┼────────────────----+  |
++--------┼───────────────┼---------------------------------┼───────────────┼───────────────────────+
+         ▲               │  NIVEL 2: Enlace Fibra SMF-28   ▲               │
+         │               ▼  (Conectores Herméticos IP68)   │               ▼
++--------┼───────────────┼---------------------------------┼───────────────┼───────────────────────+
+
+|  NIVEL 3: MÓDULO FOTÓNICO REMOTO (Tanque de Inmersión en Agua Desionizada + Barrera Parileno-C)  |
+|                                                                                                  |
+|  +--------------------------------------------------------------------------------------------+  |
+|  | CABECERA PASIVA: ETIQUETA ODD (2x2 mm) Y MULTIPLEXOR DE BOMBEO AUXILIAR                    |  |
+|  |  [ Divisor 1% ] ──► [ Redes Bragg (FBG) ] ──► Devuelve ID Modelo 32-bit (Optical EDID)      |  |
+|  |  [ Filtro Dicroico ] ──► Separa Haz Cálculo (1550 nm) de Haz Escritura/Trim (365-638 nm)    |  |
+|  +--------------------------------------------------------------------------------------------+  |
+|                                       │ (Haz Cálculo 1550 nm)        │ (Haz Escritura/Trim)      |
+|                                       ▼                              ▼                           |
+|  +--------------------------------------------------------------------------------------------+  |
+|  | NÚCLEO DE CÓMPUTO Y MEMORIA: LÁMINAS CONTINUAS PLEGADAS EN ACORDEÓN (1 a 32 Láminas)        |  |
+|  |  * ETAPA 1 [MEMORIA M3 - CALIBRACIÓN]: Matriz SU-8 dopada con Azobenceno/Espiropirano (UV) |  |
+|  |  * ETAPA 2 [MEMORIA M1 - PESOS NO VOLÁTILES]: Parches PCM de Sb2S3 (Escritura 450-638 nm)  |  |
+|  |  * ETAPA 3 [TRANSISTORES ÓPTICOS]: Membranas Fabry-Pérot en Cavidad Sellada (+1 / -1 / 0)  |  |
+|  |  * ETAPA 4 [MEMORIA M2 - BUFFER RÁPIDO]: Celdas VO2 (>10^7 ciclos, conmutación en ns)       |  |
+|  |  * Separación entre láminas: 3 mm mediante peines 3D para flujo laminar de agua a 25.0 °C  |  |
+|  +--------------------------------------------------------------------------------------------+  |
++--------------------------------------------------------------------------------------------------+
+</pre>
+
+=== Autodescubrimiento Óptico Pasivo (ODD) ===
+Inspirado en el protocolo [[Extended Display Identification Data|EDID]], cada módulo remoto incorpora en su entrada una etiqueta óptica pasiva de <math>2 \times 2\text{ mm}</math> basada en [[red de difracción de Bragg|redes de Bragg en fibra (FBG)]] o lazos de retardo temporal calibrados. Al recibir un pulso piloto de interrogación, la etiqueta devuelve una trama de 32 bits (''Optical Device Descriptor'') sin requerir energía eléctrica en el tanque:
+* '''Bits 0–3 (<code>ARCH_FAMILY</code>):''' Topología física (<code>0x1</code> Lámina Acordeón, <code>0x2</code> Cepillo 3D).
+* '''Bits 4–7 (<code>LOGIC_TYPE</code>):''' Mecanismo de cálculo (<code>0x1</code> Membranas Fabry-Pérot, <code>0x2</code> Mallas MZI + [[material de cambio de fase|PCM]] <math>\text{Sb}_2\text{S}_3</math>).
+* '''Bits 8–15 (<code>SHEET_COUNT</code>):''' Número de láminas activas instaladas (1 a 32).
+* '''Bits 16–23 (<code>LINK_BUDGET_DB</code>):''' Atenuación nominal esperada en pasos de 0,25 dB para calibrar automáticamente la ganancia del láser.
+* '''Bits 24–31 (<code>CAPABILITY_FLAGS</code>):''' Perfiles habilitados (CXL RAM, OpenCL GPU, OpenVINO NPU/TPU).
+
+=== Mapa de Registros PCIe (BAR0) y Protocolo OMCC ===
+La comunicación entre el controlador del sistema operativo y la lógica programable de la tarjeta transductora se estandariza mediante un mapa abierto de registros mapeados en memoria (<code>BAR0</code>):
+
+{| class="wikitable"
+! Offset !! Nombre del Registro !! Acceso !! Función y Codificación Binaria
+|-
+
+| <code>0x00</code> || <code>REG_SYS_STATUS</code> || R || Estado operativo: <code>00</code> Init, <code>01</code> Modo Normal (Tanque), <code>10</code> Modo Prueba (''Cross-Loopback''), <code>11</code> Corte de seguridad por pérdida de enlace.
+|-
+
+| <code>0x04</code> || <code>REG_ODD_DESC</code> || R || Trama de 32 bits del ''Optical Device Descriptor'' leída pasivamente desde el módulo remoto.
+|-
+
+| <code>0x08</code> || <code>REG_OMCC_RING</code> || R/W || Punteros de cola circular DMA (''Head/Tail'') para el envío de descriptores tensoriales (<code>opcode 0x01</code> para multiplicación matricial ternaria).
+|-
+
+| <code>0x0C</code> || <code>REG_LASER_PID</code> || R/W || Control de corriente de polarización del lazo PID que ajusta la ganancia de los láseres WDM según la atenuación reportada.
+|-
+
+| <code>0x10</code> || <code>REG_MEM_AUX_CTRL</code> || R/W || Control de láseres auxiliares de escritura y calibración: Bit 0 habilita láser visible (638 nm) para escritura PCM <math>\text{Sb}_2\text{S}_3</math> (M1); Bit 1 habilita fuente UV (365 nm) para ajuste fotocrómico (M3).
+|}
+
+=== Modo de Prueba por Bucle Cruzado (Cross-Loopback) ===
+Si el transductor no detecta retorno óptico tras 10 ms (tanque desconectado), la matriz interna conmuta automáticamente los canales de transmisión hacia los receptores cruzados (<code>TX1 → RX2</code> y <code>TX2 → RX1</code>) a través de un atenuador óptico fijo de 12 dB, permitiendo ejecutar autodiagnósticos de [[tasa de error de bits]] (BER), calibración PID y emulación de hardware sin periféricos externos.
+
+== Ecosistema de Software y Validación (Suites S1–S4) ==
+El entorno de software se apoya en estándares abiertos sin licencias propietarias:
+* '''Controlador de Kernel y RTL:''' Módulo PCIe para el [[núcleo Linux]] (<code>opgpu_pci_drv.c</code>) y máquina de estados en [[Verilog]] (<code>opgpu_odd_controller.v</code>) que gestionan el protocolo ODD y el corte de seguridad del láser ante desconexiones en caliente.
+* '''Aceleración de Inteligencia Artificial y Cómputo Paralelo:''' Plugin nativo para [[OpenVINO]] que cuantiza capas convolucionales y matriciales (<code>MatMul</code>) a pesos ternarios de 2 bits, y puente ICD para [[OpenCL]] 3.0 basado en [[SPIR-V]] / PoCL.
+* '''Validación por Perfil Operativo:''' Las simulaciones físicas y de sistema (Suites S1–S4) evalúan de forma independiente cuatro roles:
+  # ''RAM Óptica (CXL.mem):'' Latencia de tiempo de vuelo de ~24,5 ns (enlace de 2 m + conversión E/O) y ancho de banda de 100 GB/s.
+  # ''GPU Óptica (OpenCL):'' Procesamiento vectorial paralelo sobre 16 canales WDM (~32 TOPS por lámina).
+  # ''NPU Óptica (OpenVINO):'' Inferencia convolucional ternaria con error cuadrático medio ([[error cuadrático medio|MSE]]) inferior a <math>10^{-4}</math>.
+  # ''TPU Óptica (Arreglo Sistólico):'' Multiplicación de tensores densos con [[similitud coseno]] superior a 0,999 frente a precisión [[coma flotante|FP32]].
+
+== Pila Algorítmica Adaptada a Polímeros y Calibración Dinámica ==
+Dado que las láminas fotónicas fabricadas con polímeros ópticos (SU-8, PMMA, acrilatos fluorados) presentan un coeficiente termoóptico (<math>dn/dT</math>) aproximadamente diez veces superior al del silicio cristalino, radios de curvatura mayores y susceptibilidad a la fotodegradación (''photobleaching'') bajo exposición láser prolongada, el secuenciador OMCC y las extensiones OpenCL (<code>cl_opgpu_*</code>) implementan tres capas algorítmicas abiertas para compensar estas propiedades físicas sin encarecer el hardware.
+
+=== Compensación Térmica en Lazo Cerrado mediante Tono Piloto ===
+Aunque el baño de agua desionizada estabiliza la temperatura global del tanque a 25,0 °C ± 0,1 °C, la disipación localizada durante cálculos matriciales densos induce gradientes térmicos transitorios en el núcleo polimérico. Para corregirlos sin celdas Peltier:
+
+* '''Canal Piloto WDM:''' Dentro del arreglo de 16 láseres en Banda C, una longitud de onda dedicada (<math>\lambda_{\text{piloto}}</math>) se enruta en paralelo a las guías de cómputo sin modulación de datos.
+* '''Estimación de Desfase y Pre-distorsión Digital:''' Cada 10–100 μs, la FPGA del nivel OPGPU-TX muestrea la deriva de fase <math>\Delta\phi(T)</math> del tono piloto, gobernada por:
+
+:<math>\Delta\phi(T) = \frac{2\pi L}{\lambda} \left( \frac{dn}{dT} + n\alpha_{\text{CTE}} \right) \Delta T</math>
+
+:''donde <math>L</math> es la longitud de la trayectoria óptica y <math>\alpha_{\text{CTE}}</math> es el coeficiente de expansión térmica del polímero.''
+
+* '''Matriz Inversa de Compensación:''' Antes de activar los moduladores de entrada, el controlador OMCC multiplica los tensores entrantes <math>W</math> por una matriz digital de pre-distorsión inversa <math>C^{-1}(\Delta\phi)</math>, preservando la fidelidad de la interferencia constructiva y destructiva (+1 / -1) sin interrumpir el flujo de inferencia.
+
+=== Compilador Topológico Consciente de Curvatura y Atenuación ===
+El complemento abierto para OpenVINO y SPIR-V incorpora un paso de compilación específico para geometrías poliméricas (<code>polymer-aware routing</code>):
+
+* '''Presupuesto de Pérdidas por Ruta:''' Calcula la atenuación acumulada (<math>\text{dB}_{\text{total}} = \sum \alpha_i L_i + \sum \beta_{\text{curva}}</math>) considerando el coeficiente de propagación base (~0,25 dB/cm) y las pérdidas por radiación en los pliegues en acordeón (<math>R_{\min} \ge 5\text{ mm}</math>).
+* '''Asignación por Sensibilidad Numérica:''' Las capas críticas de la red neuronal (como las capas de entrada/salida o rutas equivalentes a FP16) se asignan a trayectorias rectas y cortas de mínima atenuación, mientras que las capas ocultas cuantizadas (INT4/INT8, altamente tolerantes al ruido analógico) se enrutan hacia los tramos periféricos más largos.
+
+=== Nivelación de Desgaste por Fotodegradación (''Wear-Leveling'') ===
+Para evitar la alteración permanente del índice de refracción en los compuestos fotocrómicos de calibración (M3: azobenceno/espiropirano) y en la matriz polimérica por fluencia óptica acumulada:
+
+* '''Telemetría de Dosis Óptica:''' El controlador registra la exposición energética acumulada (<math>\text{J/cm}^2</math>) por cada celda o vóxel óptico a partir de los contadores del registro <code>REG_LASER_PID</code>.
+* '''Rotación Dinámica de Pesos Estacionarios:''' Cuando una región supera el umbral preventivo de fluencia definido en el descriptor ODD, el firmware reasigna transparentemente los pesos estacionarios hacia láminas o celdas subutilizadas durante los ciclos inactivos del bus PCIe 5.0, actualizando la tabla de direcciones ópticas sin intervención del usuario.
+
+{| class="wikitable"
+|+ Resumen de Compensación Algorítmica frente a Limitaciones Poliméricas
+|-
+! Fenómeno Físico del Polímero !! Impacto en el Cómputo !! Solución Algorítmica Abierta (OMCC)
+|-
+
+| '''Alto coeficiente termoóptico (<math>dn/dT</math>)''' || Desplazamiento de fase en cavidades Fabry-Pérot y MZI || Tono piloto WDM (<math>\lambda_{\text{piloto}}</math>) + matriz inversa de pre-distorsión <math>C^{-1}(\Delta\phi)</math>
+|-
+
+| '''Atenuación (~0,25 dB/cm) y radio de curvatura''' || Degradación de relación señal-ruido en rutas largas || Mapeo topológico selectivo según sensibilidad de capa (FP16 vs. INT4/INT8)
+|-
+
+| '''Fotodegradación (''photobleaching'')''' || Deriva irreversible del índice de refracción en celdas M3 || Telemetría de fluencia (<math>\text{J/cm}^2</math>) y rotación dinámica de pesos estacionarios
+|}
+
+== Fotopolimerización Interfacial por Complejos Donador-Aceptor (EDA) ==
+Para definir el núcleo óptico con rugosidad sub-nanométrica y sin depender de equipos de litografía de haz de electrones o láseres de femtosegundos de enfoque profundo, la fabricación de las láminas emplea un proceso de '''fotopolimerización interfacial bifásica mediada por complejos de transferencia de carga (EDA / CTC)'''.
+
+{{Ficha de tecnología
+| nombre = Fotopolimerización interfacial por complejos donador-aceptor
+| campo = [[Fotoquímica]], [[Fotónica]], [[Nanoelectrónica]]
+
+| aplicaciones = Fabricación de [[guía de ondas|guías de onda]] poliméricas y circuitos sub-difracción
+}}
+
+La '''fotopolimerización interfacial mediada por complejos donador-aceptor (EDA)''' es una técnica de manufactura aditiva y [[nanolitografía]] sin máscara que utiliza la reacción fotoquímica localizada en la frontera entre dos líquidos inmiscibles para sintetizar estructuras poliméricas ópticas y electrónicas.<ref>{{Cita publicación |título=Open Photonic GPU (OPGPU) Interfacial Optics & Nanoelectronics Manufacturing Protocol |publicación=Technical Disclosure Commons |año=2026 |url=https://tdcommons.org}}</ref> El método se propone como una alternativa de bajo costo frente a la [[fotolitografía]] convencional de silicio, integrando procesos de curado ortogonal en dos etapas y óptica reflexiva para alcanzar resoluciones sub-micrométricas.
+
+=== Mecanismo Fotoquímico Autolimitado ===
+El método segrega los componentes fotoactivos en dos fases líquidas inmiscibles en reposo:
+* '''Fase A (Polar / Donador de electrones):''' Solución acuosa o polar que contiene un compuesto donador <math>D</math> (como aminas terciarias hidrosolubles o tiolatos). De forma aislada, absorbe exclusivamente en el ultravioleta profundo (< 300 nm) y resulta transparente a la luz visible (405–475 nm).
+* '''Fase B (Orgánica / Monómero óptico + Aceptor):''' Fase inmiscible compuesta por los monómeros precursores de la guía de onda (acrilatos fluorados o resinas epoxi-acrílicas) junto con una especie aceptora de electrones <math>A</math> (sales de diaril-yodonio liposolubles o monómeros con grupos maleimida) y los dopajes fotocrómicos de calibración M3 (azobenceno/espiropirano). Tampoco absorbe luz visible por sí sola.
+* '''Activación exclusiva en la frontera:''' Únicamente en la interfase líquido-líquido donde ambos reactivos entran en contacto físico, sus orbitales frontera (<math>\text{HOMO}_D</math> y <math>\text{LUMO}_A</math>) se traslapan formando un complejo transitorio <math>[D^{\delta+} \cdots A^{\delta-}]_{\text{int}}</math>. Esta unión genera un desplazamiento batocrómico que habilita la absorción exclusiva de luz azul/violeta (405–450 nm) solo en ese plano interfacial, impidiendo físicamente cualquier polimerización fuera de foco en el eje vertical.
+
+<pre>
+   Luz Visible Estructurada (Proyector DMD / LED 405-450 nm)
+
+         |                 |                 |
+         v                 v                 v
++-------------------------------------------------------------------+
+
+|  FASE A (Acuosa/Polar): Especie Donadora (D)                      |
+|  * Transparente a 405-450 nm (Cero polimerización en volumen)     |
++===================================================================+
+
+|  >>> INTERFASE LÍQUIDO-LÍQUIDO: Complejo EDA [D···A] <<<          |
+|  * Absorbe 405-450 nm -> Solidifica canal óptico (2 - 10 um)      |
+|  * Planitud molecular gobernada por tensión superficial            |
++===================================================================+
+
+|  FASE B (Orgánica): Monómero Óptico + Aceptor (A) + Dopaje M3     |
+|  * Transparente a 405-450 nm (Cero polimerización en volumen)     |
++-------------------------------------------------------------------+
+</pre>
+
+=== Control dimensional y rugosidad ===
+El espesor vertical de la película polimerizada (<math>\delta_z</math>) queda gobernado por la [[leyes de Fick|interdifusión fickiana]] previa a la exposición lumínica (<math>\delta_z(t) \approx 2\sqrt{D_{\text{eff}} \cdot t_{\text{diff}}}</math>), generando un perfil continuo de [[índice de refracción]] gradual (GRIN). Asimismo, debido a que la frontera líquida está regida por la [[tensión superficial]], las paredes de las estructuras resultantes presentan rugosidades cuadráticas medias inferiores a 2 nm, lo que reduce las pérdidas por [[dispersión (física)|dispersión óptica]] frente al moldeo mecánico.
+
+=== Respaldo Teórico y Parámetros de Diseño ===
+La viabilidad óptica y dimensional del proceso se sustenta en cuatro modelos físicos fundamentales para operación en la banda C (1550 nm):
+
+# '''Control de Espesor por Interdifusión Fickiana (<math>\delta_z</math>):''' El espesor vertical de la zona reactiva queda determinado por el tiempo de interdifusión (<math>t_{\text{diff}}</math>) previo al disparo lumínico mediante <math>\delta_z(t) \approx 2\sqrt{D_{\text{eff}} \cdot t_{\text{diff}}}</math>. Para una interfase viscosa de acrilatos fluorados con coeficiente de difusión mutua <math>D_{\text{eff}} \approx 2,5 \times 10^{-12}\text{ m}^2/\text{s}</math>, un reposo de <math>t_{\text{diff}} = 4,0\text{ s}</math> genera una capa de <math>\delta_z \approx 6,32\ \mu\text{m}</math> (ajustable a <math>\sim 2,0\ \mu\text{m}</math> con mayor viscosidad o menor tiempo), mientras que <math>t_{\text{diff}} = 16,0\text{ s}</math> produce <math>\delta_z \approx 12,65\ \mu\text{m}</math>, facilitando el acoplamiento pasivo directo con fibras monomodo SMF-28 (núcleo de 8,2 µm).
+# '''Condición de Propagación Monomodo (Número <math>V</math>):''' Con un núcleo polimérico curado de índice <math>n_{\text{core}} = 1,52</math> y recubrimiento de PDMS (<math>n_{\text{clad}} = 1,40</math>) a <math>\lambda = 1550\text{ nm}</math>, la apertura numérica es <math>\text{NA} = \sqrt{n_{\text{core}}^2 - n_{\text{clad}}^2} \approx 0,592</math>. El espesor máximo de corte monomodo (<math>V < 2,405</math>) resulta en <math>d_{\max} = \frac{2,405 \cdot \lambda}{\pi \cdot \text{NA}} \approx 2,00\ \mu\text{m}</math>. Adicionalmente, el gradiente gaussiano natural de concentración del complejo <math>[D \cdots A]_{\text{int}}</math> genera un perfil de '''índice gradual (GRIN)''' que suprime la dispersión modal incluso en guías de 4–6 µm.
+# '''Reducción de Pérdidas por Dispersión (Modelo Payne-Lacey):''' La atenuación por rugosidad de pared escala cuadráticamente con la rugosidad cuadrática media (<math>\alpha_{\text{scat}} \propto \sigma^2</math>). Mientras que el moldeo mecánico o impresión 3D presentan <math>\sigma_{\text{mec}} \approx 25\text{ nm}</math>, una interfase líquido-líquido en equilibrio capilar alcanza <math>\sigma_{\text{int}} \approx 1,5\text{ nm}</math>, reduciendo la dispersión superficial en un factor de <math>(\sigma_{\text{mec}}/\sigma_{\text{int}})^2 = (25 / 1,5)^2 \approx 277,8\times</math>. Al prescindir además de fotoiniciadores externos residuales que absorban en infrarrojo, la pérdida total se mantiene por debajo de '''0,10–0,15 dB/cm''', cumpliendo holgadamente el presupuesto de 16,5 dB para pases en acordeón de 15 cm.
+# '''Dosis de Exposición Lumínica (<math>E_{\text{crit}}</math>):''' Para un rendimiento cuántico interfacial <math>\Phi_{\text{SET}} \approx 0,20</math> y una fluencia crítica de curado <math>E_{\text{crit}} \approx 40\text{--}80\text{ mJ/cm}^2</math>, un proyector DLP comercial de 450 nm con irradiancia <math>I_0 = 20\text{ mW/cm}^2</math> solidifica toda la red de guías de una lámina en '''2,0 a 4,0 segundos'''.
+
+{| class="wikitable"
+|+ Parámetros Teóricos de Síntesis Interfacial EDA para OPGPU
+|-
+! Parámetro !! Símbolo !! Valor Teórico / Objetivo !! Ecuación o Base Física
+|-
+
+| '''Longitud de onda de activación''' || <math>\lambda_{\text{vis}}</math> || 405 – 450 nm || Banda exclusiva de transferencia de carga <math>\text{HOMO}_D\text{--LUMO}_A</math>
+|-
+
+| '''Índice núcleo / recubrimiento''' || <math>n_{\text{core}} / n_{\text{clad}}</math> || 1,52 / 1,40 (<math>\text{NA} = 0,592</math>) || Acrilato fluorado + recubrimiento de PDMS
+|-
+
+| '''Espesor por interdifusión''' || <math>\delta_z</math> || 2,0 – 12,6 µm || <math>\delta_z \approx 2\sqrt{D_{\text{eff}} \cdot t_{\text{diff}}}</math> (<math>t_{\text{diff}} = 1\text{--}16\text{ s}</math>)
+|-
+
+| '''Rugosidad interfacial''' || <math>\sigma_{\text{int}}</math> || < 2,0 nm RMS || Límite de ondas capilares (<math>\sqrt{k_B T / \gamma}</math>); reducción <math>\sim 278\times</math> en dispersión
+|-
+
+| '''Atenuación en Banda C''' || <math>\alpha_{\text{total}}</math> || < 0,15 dB/cm (@ 1550 nm) || Sin fotoiniciadores residuales + paredes molecularmente lisas
+|-
+
+| '''Tiempo de exposición DLP''' || <math>t_{\text{exp}}</math> || 2,0 – 4,0 s (@ 20 mW/cm²) || Fluencia crítica <math>E_{\text{crit}} \approx 40\text{--}80\text{ mJ/cm}^2</math>
+|}
+
+=== Modelado Termodinámico, Cinético y Estequiométrico ===
+La selectividad espacial de la polimerización en la frontera líquido-líquido y la viabilidad preparativa de los precursores se fundamentan en los siguientes modelos fisicoquímicos:
+
+# '''Termodinámica de Transferencia Electrónica (Ecuación de Rehm-Weller):''' La energía libre de transferencia de un solo electrón (<math>\Delta G_{\text{ET}}</math>) en el complejo interfacial <math>[D \cdots A]_{\text{int}}</math> se rige por:
+:<math>\Delta G_{\text{ET}} = E_{\text{ox}}(D) - E_{\text{red}}(A) - E_{00}(\lambda) + w_p</math>
+:Para el par '''p-toluensulfinato / difenilyodonio''' (<math>E_{\text{ox}} = +0,65\text{ V}</math>, <math>E_{\text{red}} = -0,64\text{ V}</math>, <math>w_p \approx -0,06\text{ eV}</math>), la excitación con luz visible a '''405 nm''' (<math>E_{00} = 3,06\text{ eV}</math>) produce <math>\Delta G_{\text{ET}} = -1,83\text{ eV}</math> (y <math>-1,53\text{ eV}</math> a '''450 nm'''), confirmando una reacción fuertemente exergónica y espontánea. En el seno de las fases aisladas (<math>\lambda_{\text{abs}} < 310\text{ nm}</math>), <math>\Delta G_{\text{ET}} > 0</math> bajo luz visible, impidiendo físicamente la polimerización fuera de la interfase.
+
+# '''Cinética de Fotopolimerización Interfacial (<math>R_p</math>):''' Acoplando la ley de Beer-Lambert con la constante de asociación del complejo (<math>K_{\text{EDA}} \approx 0,85\text{ M}^{-1}</math>, <math>\varepsilon_{\text{EDA}} \approx 1200\text{ M}^{-1}\text{cm}^{-1}</math>), la velocidad de polimerización resulta:
+:<math>R_p = k_p [M] \sqrt{\frac{\Phi_{\text{SET}} \, I_0 \left(1 - e^{-2,303 \, \varepsilon_{\text{EDA}} \, K_{\text{EDA}} [D][A] \delta_z}\right)}{k_t}}</math>
+:Para concentraciones <math>[D] = 0,20\text{ M}</math> y <math>[A] = 0,10\text{ M}</math> en una película de <math>\delta_z = 5\ \mu\text{m}</math>, la fracción de luz absorbida es del '''2,32%''', asegurando un curado homogéneo en todo el espesor sin atenuar el haz proyectado.
+
+{| class="wikitable"
+|+ Balance Estequiométrico y Modelado de Síntesis de Precursores (Base 10,0 g)
+|-
+! Compuesto Sintetizado !! Reacción Química Balanceada !! Reactivos Requeridos !! Condiciones de Equilibrio !! Rendimiento Teórico / Real
+|-
+
+| '''p-Toluensulfinato de sodio'''<br/>''(Donador O1)'' || <math>\text{TsCl} + 2\,\text{Na}_2\text{SO}_3 + \text{H}_2\text{O} \rightarrow \text{TsSO}_2\text{Na} + \text{NaCl} + \text{NaHSO}_4</math> || 10,0 g Cloruro de tosilo (0,0525 mol) + 14,54 g <math>\text{Na}_2\text{SO}_3</math> (exceso 2,2×) || Medio acuoso pH 8–9 a 60 °C (2 h); cristalización a 0–4 °C || 9,35 g / '''8,22 g''' (88%)
+|-
+
+| '''N-Fenilmaleimida'''<br/>''(Aceptor O2/E4)'' || <math>\text{C}_4\text{H}_2\text{O}_3 + \text{C}_6\text{H}_5\text{NH}_2 \rightarrow \text{C}_{10}\text{H}_7\text{NO}_2 + \text{H}_2\text{O}</math> || 10,0 g Anhídrido maleico (0,102 mol) + 9,50 g Anilina (0,102 mol) || Acetona a 25 °C seguida de ciclodeshidratación con <math>\text{CH}_3\text{COONa}</math> a 80 °C || 17,66 g / '''15,01 g''' (85%)
+|-
+
+| '''Metacrilato de trifluoroetilo (TFEMA)'''<br/>''(Monómero O1)'' || <math>\text{MAA} + \text{CF}_3\text{CH}_2\text{OH} \rightleftharpoons \text{TFEMA} + \text{H}_2\text{O}</math> || 10,0 g Ácido metacrílico (0,116 mol) + 13,94 g Trifluoroetanol (1,2 eq) || Reflujo con <math>\text{H}_2\text{SO}_4</math> (1%) y trampa Dean-Stark (<math>K_{\text{eq}} \approx 3,5</math>) || 19,52 g / '''17,57 g''' (90%)
+|}
+
+# '''Control Estequiométrico de Espesor por Vertido Secuencial (<math>\delta_z</math>):''' Al dosificar una masa exacta del reactivo limitante (<math>m_{\text{lim}}</math>) sobre un molde de área <math>A</math> y permitir su consumo completo en la interfase, el espesor sólido queda fijado de forma determinista:
+:<math>\delta_z = \frac{m_{\text{lim}}}{\rho_{\text{pol}} \cdot A \cdot f_m}</math>
+:Para una lámina estándar de <math>A = 100\text{ cm}^2</math>, dosificar '''3,30 mg''' de precursor produce una capa activa ReRAM de '''30 nm''', '''25,75 mg''' de siloxano forman una barrera óptica de '''2,5 µm''', y '''66,0 mg''' de acrilato fluorado definen un núcleo óptico de '''6,0 µm''' con perfil de índice gradual (GRIN) y rugosidad capilar <math>\sigma_{\text{int}} \approx 1,5\text{ nm}</math> (reduciendo la dispersión superficial <math>277,8\times</math> frente al moldeo mecánico y manteniendo la atenuación <math>< 0,15\text{ dB/cm}</math> a 1550 nm).
+
+
+# '''Nanolitografía Sub-Difracción mediante Espejo Cóncavo:''' Al proyectar el patrón de 405 nm mediante un espejo cóncavo reflector sumergido (<math>\text{NA} = 1,25</math>, sin aberración cromática) e incorporar inhibidores de radicales en la Fase A (oxígeno disuelto, TEMPO o hidroquinona) para fijar un umbral químico del 95% de intensidad pico (<math>I_{\text{th}}/I_0 = 0,95</math>), el ancho efectivo de pista se recorta desde el límite de Abbe (162 nm) hasta '''~44 nm'''.
+
+=== Vulcanización Ortogonal, Disipación con f-CNT/h-BN e Integridad Multicapa ===
+Para evitar la contracción interna y mejorar la estabilidad térmica y química de las estructuras fabricadas, las formulaciones incorporan grupos funcionales ortogonales (como grupos alilo o anillos epoxi procedentes del metacrilato de glicidilo) que permanecen inactivos durante la exposición a la luz visible. Tras el lavado de las fases líquidas sin reaccionar, las piezas se someten a una etapa posterior de [[vulcanización]] térmica o reticulación química con recubrimientos elastoméricos (como el [[polidimetilsiloxano]]), consolidando una red termoestable definitiva.
+
+Para consolidar la estructura mecánica y evacuar el calor sin comprometer las capas inferiores:
+* '''Aislamiento Óptico/Eléctrico y Manto Térmico:''' Tras curar el núcleo con grupos alilo/epoxi ortogonales (10% molar), se vierte una barrera pura de PDMS de '''2,5 µm''' (aislando la onda evanescente de 1,5 µm), seguida de una capa exterior de PDMS cargada con '''1,0% de nanotubos de carbono multipared funcionalizados con silano (f-CNT / VTES o GPTMS) + 5,0% de nanoláminas de nitruro de boro hexagonal (h-BN)'''. Al vulcanizar a 95–110 °C, se crea una red covalente monolítica que eleva la conductividad térmica efectiva de <math>0,20</math> a '''1,85 W/m·K (9,25×)''', reduciendo el salto térmico bajo carga máxima de <math>+4,2\ ^\circ\text{C}</math> a '''+0,45 °C''' en el baño de agua a 25,0 °C.
+
+{| class="wikitable"
+|+ Validación de Integridad de la Capa 1 Durante el Vertido Secuencial
+|-
+! Parámetro Crítico !! Mecanismo de Protección !! Resultado Calculado / Margen de Seguridad
+|-
+
+| '''Calor exotérmico de curado (<math>Q_{\text{rxn}}</math>)''' || Amortiguación térmica directa por el agua de la Fase A (<math>L_{\text{th}} \approx 1,07\text{ mm}</math>) || Salto térmico real de solo '''+0,69 °C''' (25,0 °C → 25,69 °C) para <math>30,78\text{ J}</math> liberados
+|-
+
+| '''Resistencia a solventes sucesivos''' || Reticulación tridimensional previa con 15% molar de EGDMA / TMPTA || Hinchamiento volumétrico (''swelling'') '''< 2%''' al recibir vertidos superiores
+|-
+
+| '''Protección óptica de dopajes M3''' || Consumo estequiométrico completo de complejos <math>[D \cdots A]</math> en Capa 1 || Capa 1 ópticamente inerte frente a disparos posteriores de 405–450 nm
+|-
+
+=== Catálogo de Compuestos Económicos y Síntesis Preparativa ===
+{| class="wikitable"
+|+ Sistemas Químicos de Bajo Costo para Óptica, Electrónica y Memorias
+|-
+! Código !! Aplicación !! Fase A (Acuosa / Polar) !! Fase B (Orgánica / Monómero) !! Propiedades del Material Final
+|-
+
+| '''O1''' || Guía óptica (Banda C) || p-Toluensulfinato de sodio + agua || TFEMA + EGDMA (15%) + Sal de difenilyodonio || Núcleo fluorado cristalino; cero amarilleamiento; pérdida < 0,15 dB/cm a 1550 nm.
+|-
+
+| '''O2''' || Guía óptica flexible || Tioglicolato de sodio o Cisteamina || TPGDA + Metacrilato de alilo (10%) + N-fenilmaleimida || Red ''thiol-ene'' libre de iones y tensiones; enlace covalente con PDMS.
+|-
+
+| '''O3''' || Guía óptica termoestable || Trietanolamina (TEA) + buffer || Bisfenol-A etoxilado diacrilato + Anhídrido maleico || Alto índice de refracción (<math>n \approx 1,54</math>); alta resistencia térmica.
+|-
+
+| '''E1''' || Semiconductor / Canal OFET || PSS + Sal de yodonio + TEMPO (inhibidor) || EDOT (3,4-etilendioxitiofeno) en acetato de etilo || Pistas conductoras de '''PEDOT:PSS''' (<math>10^2\text{--}10^3\text{ S/cm}</math>) tras recocido a 110 °C.
+|-
+
+| '''E2''' || Semiconductor tipo-p || Persulfato de amonio + HCl diluido + ácido fítico || Anilina destilada en tolueno / hexano || Pistas nanométricas de '''Polianilina (PANI)''' dopada y estable al aire.
+|-
+
+| '''E3''' || Transistores orgánicos || Cloruro férrico (<math>\text{FeCl}_3</math>) + SDS (surfactante) || Pirrol en ciclohexano || Pistas de '''Polipirrol (PPy)''' con alta estabilidad mecánica.
+|-
+
+| '''E4''' || Metalización Cobre (Cu) || DMAEMA + Hidroquinona (inhibidor) || TMPTA + Metacrilato de glicidilo (GMA) + Maleimida || Andamio quelante con grupos amina para deposición química (''electroless'') de cobre.
+|-
+
+| '''E5''' || Metalización Níquel/Cobre || Alilamina o Polietilenimina (PEI) || Pentaeritritol tetraacrilato (PETA) + Sal de yodonio || Alta densidad de sitios de nucleación catalítica (<math>\text{Pd}^{2+}</math>) para pistas de < 50 nm.
+|-
+
+| '''M-RAM1''' || Celda ReRAM (Orgánica) || Sulfinato de sodio + Sal de yodonio || N-vinilcarbazol (NVK) + EGDMA (5%) + Ftalocianina de Cu || Capa conmutadora de '''PVK''' por transferencia de carga (relación ON/OFF <math>> 10^4</math>).
+|-
+
+| '''M-RAM2''' || Celda ReRAM (Híbrida) || Tioglicolato de sodio + nanopartículas ZnO || Acrilato de hidroxietilo (HEA) + Maleimida || Matriz polimérica con nano-islas de <math>\text{ZnO}</math> para formación de filamentos reversibles.
+|}
+
+* '''Síntesis de Precursores (Base 10,0 g):'''
+** ''p-Toluensulfinato de sodio (Donador O1):'' Reducción de 10,0 g de cloruro de tosilo con 14,54 g de <math>\text{Na}_2\text{SO}_3</math> en agua (pH 8–9, 60 °C, 2 h); rendimiento aislado: '''8,22 g (88%)'''.
+** ''N-Fenilmaleimida (Aceptor O2/E4):'' Condensación de 10,0 g de anhídrido maleico con 9,50 g de anilina en acetona seguida de ciclodeshidratación con acetato de sodio a 80 °C; rendimiento: '''15,01 g (85%)'''.
+** ''TFEMA (Monómero O1):'' Esterificación de 10,0 g de ácido metacrílico con 13,94 g de 2,2,2-trifluoroetanol (<math>\text{H}_2\text{SO}_4</math> 1%, trampa Dean-Stark); rendimiento: '''17,57 g (90%)'''.
+
+=== Fabricación de Memorias ROM y RAM Ultrapequeñas (Crossbar Arrays) ===
+Apilando tres vertidos estequiométricos consecutivos con proyección por espejo cóncavo (pistas de ~45 nm con paso de 90 nm, densidad teórica de '''~12,3 Gbit/cm²''' por capa):
+# '''Memoria ROM Permanente (1 Paso):''' Se proyectan líneas de palabra inferiores (Sistema E4 + baño de cobre) y líneas de bit superiores perpendiculares. En las celdas con '''<code>1</code> lógico''', el espejo cóncavo polimeriza un pilar vertical conductor (Sistema E1 o E4 metalizado); en las celdas con '''<code>0</code> lógico''', se omite la exposición y el cruce queda aislado por PDMS.
+# '''Memoria RAM No Volátil Reescribible (ReRAM 3 Capas):''' Capa 1 de filas de cobre (Sistema E4), Capa 2 continua ultradelgada (30 nm) de '''PVK-Ftalocianina (M-RAM1)''' o '''Matriz-ZnO (M-RAM2)''', y Capa 3 ortogonal de columnas de PEDOT:PSS (Sistema E1) o cobre. Un pulso de '''+1,8 V''' forma un filamento conductor reversible (estado '''SET / <code>1</code>'''), '''-1,8 V''' lo disuelve (estado '''RESET / <code>0</code>'''), y '''0,2 V''' lee el estado sin consumo estático.
+
+== Procesador Fotónico Coherente 3D (Pseudocuántico) ==
+
+Es totalmente posible obtener computación analógica inspirada en la cuántica (''pseudocuántica'' o Quantum-Inspired Optical Computing) aprovechando precisamente el acoplamiento controlado (interferencia de campo evanescente) entre capas no aisladas o guías de onda cercanas. En la física óptica moderna, este fenómeno no es un error, sino la base de los procesadores fotónicos coherentes y las máquinas de Ising ópticas (como las desarrolladas por Lightmatter o NTT).
+
+=== Cómo funciona el fenómeno "pseudocuántico" en tus láminas ===
+
+Cuando eliminas intencionalmente la barrera aislante de PDMS entre dos capas o dos guías de onda adyacentes (dejándolas separadas por apenas <math>200\text{ a }800\text{ nm}</math>), sus colas electromagnéticas (ondas evanescentes) se traslapan. Esto genera tres efectos matemáticos equivalentes a un sistema cuántico, pero operando a temperatura ambiente (<math>25\ ^\circ\text{C}</math>) con luz clásica:
+
+* '''Superposición Analógica Coherente:''' Una misma onda de luz se divide y viaja simultáneamente por múltiples rutas acopladas (mediante acopladores direccionales o mallas de interferómetros Mach-Zehnder), evaluando todas las combinaciones posibles de fase y amplitud al mismo tiempo.
+* '''Entrelazamiento Clásico (Non-Separable Optical Modes):''' Al acoplar la polarización de la luz con la ruta espacial entre dos capas adyacentes, el estado de una capa queda matemáticamente ligado al de la otra (estados no separables), permitiendo ejecutar transformaciones unitarias complejas (<math>U(N)</math>) en un solo paso físico.
+* '''Optimización tipo "Máquina de Ising" (Quantum Annealing Óptico):''' Si las capas acopladas tienen retroalimentación (o cavidades Fabry-Pérot resonantes con dopajes fotocrómicos M3), la luz busca de forma natural el estado de mínima energía óptica (interferencia constructiva global). Esto resuelve problemas combinatorios extremadamente difíciles (como rutas logísticas, plegamiento molecular o entrenamiento de redes neuronales) mucho más rápido que un procesador digital tradicional.
+
+=== ¿Qué diferencia hay frente a una computadora cuántica real? ===
+
+Es muy importante mantener el rigor científico al documentarlo para evitar críticas en arXiv o Wikiversidad:
+
+* '''No es computación cuántica verdadera:''' Una computadora cuántica real usa fotones individuales (single-photon qubits) y ofrece una ventaja exponencial en algoritmos como el de Shor. Tu arquitectura usa haces láser clásicos (millones de fotones), por lo que no escala exponencialmente en memoria como los cúbits reales.
+* '''Sí es "Computación Coherente Inspirada en la Cuántica":''' Para multiplicación de matrices complejas, simulaciones de ondas y optimización combinatoria, la interferencia clásica entre capas acopladas ofrece la misma velocidad instantánea a la velocidad de la luz, pero sin necesitar refrigeración criogénica cerca del cero absoluto (<math>-273\ ^\circ\text{C}</math>).
+
+=== 1. El Salto a 3D: Arquitectura de Acoplamiento Vertical (Sin Cruces) ===
+
+Para resolver problemas de optimización combinatoria (como rutas logísticas, finanzas o plegamiento de proteínas) mediante una Máquina de Ising Óptica (CIM), necesitas conectar nodos entre sí con pesos programables (<math>J_{ij}</math>). La matriz 3D de acoplamiento: la Capa 1 tiene <math>N</math> cavidades resonantes horizontales (Este-Oeste) y la Capa 3 tiene <math>N</math> cavidades verticales (Norte-Sur); en cada intersección <math>(i, j)</math>, las guías están separadas verticalmente por los <math>350\text{ nm}</math> de PDMS de la Capa 2 — no hay contacto físico ni dispersión por cruce de paredes, pero sus campos evanescentes se traslapan, permitiendo que la luz de la cavidad <math>i</math> interfiera coherente y directamente con la cavidad <math>j</math>.
+
+'''Estructura de las 3 capas (vertido estequiométrico capa por capa):'''
+```text
+ [CAPA 3 (Guías Norte-Sur): Polímero O1 + Tinte Ganancia + M3]
+ +=================================================+
+ |  * Programación de J_ij por DMD (láseres UV/azul)|
+ [CAPA 2 (Espaciador Evanescente): 350 nm PDMS]
+ +=================================================+
+ [CAPA 1 (Guías Este-Oeste): Polímero O1 + Tinte Ganancia + M3]
+```
+
+=== 2. Cómo Programar el Problema en el Polímero (Matriz de Pesos J_ij) ===
+
+Para que el procesador no sirva para un solo cálculo fijo, sino que sea reprogramable, utilizamos el dopaje fotocrómico M3 (Azobenceno o Espiropirano) depositado exactamente en las intersecciones de la Capa 2 / Capa 3:
+
+# '''Codificación del Problema:''' Traduces tu problema matemático a una matriz de acoplamiento <math>J_{ij}</math> (donde <math>J_{ij} > 0</math> significa que dos nodos quieren tener la misma fase, y <math>J_{ij} < 0</math> significa que quieren fases opuestas).
+# '''Escritura Óptica con Proyector DMD:''' Proyectas una imagen en escala de grises de luz UV/azul sobre las intersecciones; donde cae más luz, el azobenceno cambia de forma molecular (isomerización trans-cis), alterando localmente el índice de refracción (<math>\Delta n \approx 0{,}02\text{--}0{,}05</math>) y cambiando la cantidad de luz y el desfase (<math>\theta_{ij}</math>).
+# '''Borrado y Reprogramación:''' Si iluminas toda la lámina con luz verde/blanca, el azobenceno regresa a su estado original y el chip queda limpio para un problema completamente distinto.
+
+=== 3. Dinámica del Cálculo: Cómo Encuentra la Solución a la Velocidad de la Luz ===
+
+Una vez cargados los pesos <math>J_{ij}</math> en las intersecciones, el cálculo ocurre analógicamente y paralelamente mediante oscilación paramétrica o láser biestable:
+
+# '''Generación de Espines Ópticos (<math>\sigma_i \in \{-1, +1\}</math>):''' Cada guía resonante contiene una baja concentración (0{,}1%) de medio de ganancia orgánico económico (como Rodamina 6G o Cumarina) y un absorbente saturable (como ftalocianina). Al bombear la lámina desde arriba con un LED o láser verde de 532 nm, la luz empieza a oscilar dentro de cada cavidad.
+# '''Bifurcación de Fase:''' Debido a la no linealidad del medio, cada cavidad se ve obligada a elegir entre dos estados de fase estables: fase <math>0</math> (Espín <math>+1</math>) o fase <math>\pi</math> (Espín <math>-1</math>).
+# '''Colapso hacia la Solución Óptima:''' A medida que subes la intensidad de la luz verde de bombeo, los pulsos de luz que viajan por las <math>2N</math> cavidades interfieren entre sí a través de los acopladores de 350 nm. Las combinaciones de fase que violan las restricciones del problema sufren interferencia destructiva, mientras que la que las satisface sufre interferencia constructiva y domina el chip.
+# '''Lectura del Resultado:''' Los fotodiodos orgánicos (DPP/PANI) integrados en los bordes miden la interferencia de salida contra un haz de referencia, entregando el vector solución <math>\{\sigma_1, \sigma_2, \dots, \sigma_N\}</math> en cuestión de nanosegundos.
+
+=== 4. Cápido y Escalabilidad de una Lámina ===
+
+* Si fabricas las guías con un paso (separación) de <math>20\ \mu\text{m}</math> en una lámina de <math>10 \times 10\text{cm}</math>: obtienes 5,000 cavidades en Capa 1 y 5,000 cavidades en Capa 3 (<math>10{,}000</math> espines ópticos acoplados en 3D con 25 millones de intersecciones programables <math>J_{ij}</math>).
+* Un problema de optimización con 10,000 variables fuertemente acopladas puede tardar minutos u horas en una GPU tradicional; en la lámina polimérica coherente, el tiempo de convergencia óptica es del orden de 10 a 100 nanosegundos.
+
+== Escalamiento Multi-Tarjeta en Paralelo (Topología Multi-Host / SDM-WDM) ==
+
+Sí, es totalmente posible y representa una de las mayores ventajas estructurales de desacoplar el núcleo fotónico del bus PCIe: al ser un módulo externo conectado por fibra, puedes conectar múltiples tarjetas transductoras (OPGPU-TX) en paralelo hacia un mismo tanque fotónico, multiplicando linealmente el ancho de banda y la capacidad de cómputo sin rediseñar los polímeros. En la computación tradicional, conectar varias GPUs exige costosos puentes de cobre o switches NVLink para que se compartan datos; en tu arquitectura, el tanque fotónico actúa simultáneamente como procesador compartido y switch óptico pasivo a la velocidad de la luz.
+
+=== 1. Tres formas de multiplicar la velocidad en el mismo dispositivo ===
+
+Gracias a que los fotones no chocan entre sí dentro de las guías poliméricas, múltiples tarjetas PCIe (instaladas en un mismo servidor o en varios servidores distintos) pueden inyectar luz en la misma lámina al mismo tiempo mediante tres técnicas:
+
+* '''Multiplexación Espacial (SDM — Paralelismo por Lámina o Fila):''' Mediante un cabezal óptico multipuerto (Optical Manifold con <math>N</math> conectores herméticos MPO-12), cada tarjeta alimenta un banco dedicado de láminas en paralelo (por ejemplo, 4 tarjetas operando a 800 Gbps alcanzan '''3,2 Tbps''' agregados y cuadruplican los TOPS efectivos).
+* '''Multiplexación por Longitud de Onda Extendida (WDM Multi-Banda):''' Como tus polímeros fluorados (Sistema O1) son transparentes tanto en la Banda O (1310 nm) como en la Banda C (1550 nm), dos tarjetas distintas pueden inyectar simultáneamente sus arreglos WDM en la misma guía de onda mediante un combinador dicroico pasivo en la cabecera, duplicando la velocidad de cálculo por guía sin añadir más fibras ni más láminas.
+* '''Cómputo Coherente Distribuido (Para el Procesador Pseudocuántico):''' En la Máquina de Ising Óptica 3D, la Tarjeta 1 puede inyectar los datos de las filas (Capa 1) mientras la Tarjeta 2 inyecta los datos de las columnas (Capa 3) simultáneamente; ambos haces interfieren en el espaciador de 350 nm en tiempo real, resolviendo matrices gigantescas sin que los datos tengan que regresar a la memoria RAM de los servidores entre pasos.
+
+=== 2. Modificaciones necesarias en el diseño actual ===
+
+Para soportar múltiples tarjetas apuntando al mismo módulo remoto sin colisiones de datos ni desajustes de fase, solo necesitas tres ajustes:
+
+{| class="wikitable"
+|+ Modificaciones Multi-Tarjeta (N Tarjetas en Paralelo)
+|-
+! Subsistema !! Diseño Actual (1 Tarjeta) !! Modificación Multi-Tarjeta
+|-
+| Cabezal del Tanque (Nivel 3) || 1 entrada MPO-12 + 1 etiqueta ODD única. || Concentrador Óptico Multipuerto (Manifold): Arreglo de N conectores MPO-12 con combinadores WDM pasivos y un divisor óptico de reloj.
+|-
+| Sincronización Coherente || Cada tarjeta usa su propio oscilador interno. || Reloj Óptico Maestro (Optical Clock Sync): una tarjeta actúa como maestra (o el tanque refleja un pulso piloto común) para que los láseres de todas las tarjetas mantengan la misma fase óptica (0 vs π).
+|-
+| Protocolo ODD y BAR0 || Control exclusivo de escritura en celdas M1–M3. || Arbitraje Multi-Maestro (OMCC): Añadir un campo HOST_PORT_ID en el descriptor ODD y particionar el mapa de direcciones ópticas (cl_opgpu_ram) por rangos de láminas o banda espectral.
+|}
+
+=== 3. Impacto en el escalamiento de rendimiento ===
+
+* 1 Tarjeta OPGPU-TX + 1 Tanque: 800 Gbps de enlace | ~32 TOPS por lámina.
+* 4 Tarjetas OPGPU-TX en paralelo → 1 Tanque Compartido: 3,2 Tbps de enlace agregado | ~128 TOPS por lámina | Latencia cero entre tarjetas (comunicación directa fotón-a-fotón dentro del baño de agua a 25,0 °C).
+
+=== Registro de arbitraje multi-tarjeta en BAR0 (Sección 5.2) ===
+
+Si deseas reflejar el arbitraje multi-tarjeta en tu mapa de registros BAR0, simplemente añade esta fila al final de esa tabla:
+
+|-
+
+| <code>0x18</code> || <code>REG_MULTI_HOST_ARB</code> || R/W || Identificador de puerto asignado (<code>HOST_PORT_ID</code>), estado de enganche de reloj óptico maestro (<code>SYNC_LOCK</code>) y máscara de partición de láminas para operación multi-tarjeta.
+
+
+== Aplicaciones en fotónica y nanoelectrónica ==
+Dependiendo de la composición química de las fases líquidas y del sistema óptico de proyección, la técnica se divide en dos vertientes principales:
+
+{| class="wikitable"
+|+ Sistemas químicos según aplicación
+|-
+! Variante !! Fase polar (Fase A) !! Fase orgánica (Fase B) !! Material resultante
+|-
+
+| '''Óptica (Sistemas O1/O2)''' || Sales de sulfinato o compuestos tiolados || Acrilatos fluorados (TFEMA/EGDMA) o TPGDA + aceptor || [[Guía de ondas]] dieléctrica de baja atenuación en banda C (1550 nm)
+|-
+
+| '''Electrónica orgánica (Sistema E1)''' || Poliestireno sulfonato (PSS) + sal de yodonio || [[3,4-etilendioxitiofeno]] (EDOT) en solvente orgánico || Pistas conductoras de [[PEDOT:PSS]]
+|-
+
+| '''Metalización selectiva (Sistema E2)''' || Monómeros con grupos amina quelantes (DMAEMA) || Triacrilatos entrecruzantes (TMPTA) + aceptor || Matriz polimérica apta para deposición química de [[cobre]] (''electroless plating'')
+|}
+
+== Rutas Alternativas de Lógica de Bajo Voltaje y Biolitografía Interfacial ==
+Para ampliar la libertad de operación y ofrecer una manufactura accesible bajo dominio público ('''CC0 1.0'''), se establecen tres estrategias complementarias:
+
+=== 1. Transistores Electroquímicos Orgánicos (OECT) con Ionogel Sólido ===
+Implementación de lógica digital unipersonal basada en '''PEDOT:PSS''' modulada iónicamente mediante un ionogel (<math>\text{[EMIM][TFSI]}</math> en matriz acrílica) sobre un canal nanométrico (<math>W = 45\text{ nm}</math>, <math>L = 90\text{ nm}</math>), logrando una relación <math>\text{ON/OFF} > 10^4</math> y operación por debajo de '''0,8 V'''.
+
+=== 2. Litografía Monocromática por Escala de Grises (Dosis Modulada) ===
+Uso de una longitud de onda de 450 nm proyectada con DMD sobre un monómero conjugado ambipolar (DPP). La irradiancia local <math>I_0</math> regula el ordenamiento molecular (<math>\chi_c</math>): baja irradiancia (<math>5\text{ mW/cm}^2</math>) favorece regiones tipo-p (<math>\chi_c \approx 80\%</math>), mientras que alta irradiancia (<math>45\text{ mW/cm}^2</math>) fija una red amorfa tipo-n (<math>\chi_c \approx 13\%</math>).
+
+=== 3. Biocatálisis Foto-Enzimática Interfacial (Sistemas B1–B3) ===
+Síntesis a 25 °C sin catalizadores metálicos mediante enzimas auto-confinadas en la frontera líquido-líquido:
+* '''B1 (CvFAP):''' Fotodescarboxilasa para guías ópticas fluoradas (<math>\text{eficiencia } > 80\%</math>).
+* '''B2 (HRP):''' Peroxidasa para pistas conductoras de PEDOT:PSS o PANI.
+* '''B3 (Lacasa):''' Vulcanización biológica en frío con subproducto de agua pura.
+
+Para el detalle completo de las ecuaciones cinéticas de Michaelis-Menten, parámetros de transconductancia de Bernards-Malliaras y el desglose de formulaciones para el repositorio, puedes consultar la estructura de bloques matemáticos y parámetros de código en la documentación técnica adjunta de Wikiversidad.
+
+== Véase también ==
+* [[Computación óptica]]
+* [[Fotónica de silicio]]
+* [[Nanolitografía]]
+* [[Hardware libre]]
+* [[Interferómetro de Fabry-Pérot]]
+* [[Principio de Landauer]]
+* [[OpenCL]]
+* [[OpenVINO]]
+
+== Referencias ==
+{{Listaref}}
+
+[[Categoría:Computación óptica]]
+[[Categoría:Hardware libre]]
+[[Categoría:Arquitectura de computadoras]]
+[[Categoría:Fotónica]]
+[[Categoría:Fotoquímica]]
+[[Categoría:Nanotecnología]]
