@@ -1,0 +1,57 @@
+﻿TDCommons Submission Confirmation
+Saved: 2026-11-19
+URL: https://www.tdcommons.org/cgi/ir_submit.cgi
+Page title: Confirmation Page
+
+Skip to main content
+Technical Disclosure Commons
+My Account
+Contact
+FAQ
+Home
+SUBMISSION FORM FOR DEFENSIVE PUBLICATIONS SERIES
+You have successfully uploaded:
+Open Photonic GPU (OPGPU): Strategies, Schematics, Instructions, and Design for Photonic Voxel Memory/Compute (Aâ€“G, H1â€“H5, M0â€“M3/OMCC, PCIe/OpenCL/OpenVINO)
+
+Thank you for your submission. Once the submission is approved and posted, a confirmation e-mail will be sent to the e-mail address(es) associated with the inventors, as provided by you on the previous screen. Submissions are typically approved and posted within one business day.
+
+Submission Metadata
+Metadata Field	Value
+Title	Open Photonic GPU (OPGPU): Strategies, Schematics, Instructions, and Design for Photonic Voxel Memory/Compute (Aâ€“G, H1â€“H5, M0â€“M3/OMCC, PCIe/OpenCL/OpenVINO)
+Inventor(s)	Francisco J. Contreras Ruiz Velasco
+Abstract	
+
+This document is an enabling defensive publication and prior art disclosure for Open Photonic GPU (OPGPU), an open, conceptual and simulation-based photonic voxel memory/compute architecture for GPU-like acceleration. It discloses strategies and candidate architectures Aâ€“G and H1â€“H5 (including H3 open WDM-PCM, G2 membrane EO fast, G3 membrane PCM+EO, H1 membrane brush NV, and H4 volumetric tensor membrane), reference schematics and implementation instructions, a modular optical memory hierarchy (M0â€“M3) with OMCC operation (weight-stationary execution, duty/sequenced thermal control, wear-leveling/re-mapping, and closed-loop calibration), and PCIe/DMA host interfacing with OpenCL/OpenVINO compatibility paths. The disclosure also covers manufacturability and thermal considerations, candidate comparisons, and feasibility analyses/simulations (S1â€“S4 and extensions).
+
+All material is original project work to the extent documented and is intended for universal, free use and public-domain dedication (CC0 1.0 intent) of original works, subject to rights-holder consent and exclusion of any third-party materials; repository licensing state applies to each specific snapshot until dedication is executed. The work is conceptual/simulation-based, not experimentally validated, and not fabrication- or certification-ready. No warranty, no freedom-to-operate guarantee, and no guarantee against third-party registration or pricing attempts are provided.
+
+References: https://github.com/Eremosisima/multilambda-voxel-sim (commit 5c4a1f8, release v0.8.0-research); Zenodo Concept DOI 10.5281/zenodo.24323250; DOI 10.5281/zenodo.24374387.
+
+
+Creative Commons License	
+This work is licensed under a Creative Commons Attribution 4.0 License.
+Upload File	Download
+Update Submission	Initial Submission
+Â 
+Browse
+Collections
+Inventors
+Search
+ 
+in this series
+in this repository
+across all repositories
+
+Advanced Search
+
+Submit
+Submit a Defensive Publication
+Additional Information
+Terms
+Privacy
+Copyright & Other Legal
+Â 
+
+Home | FAQ | Contact | My Account | Accessibility Statement
+
+Privacy
