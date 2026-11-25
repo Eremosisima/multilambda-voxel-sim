@@ -362,3 +362,10 @@
 ---
 
 *Documento de análisis conceptual; no constituye asesoría de seguridad certificada. Se recomienda auditoría de seguridad por terceros antes de implementación comercial.*
+
+## 5. Referencias de diseño abierto y metodología de inspiración (Sam Zeloof)
+
+Existen precedentes de diseño abierto a escala pequeña y home-lab; sirven como referencia metodológica para OPGPU (anotación; el transductor OPGPU-TX es una tarjeta PCIe conectada al host, sin cambio respecto a esta inspiración):
+
+- **2. Literatura de fotolitografía casero/amateur (Zeloof — "demsocratizar herramientas", Home Chip Lab):** Sam Zeloof construyó su propia fábrica de chips en su garaje y documentó el proceso completo: fotolitografía maskless (su stepper "Mark IV" a 365 nm UV), resistencias estándar (AZ MiR 701/4210), desarrollo en TMAH/KOH, proceso RTLDR (oxidación, dopaje, puertas, metal) con ~66 pasos. La EDA interfacial de OPGPU (proyección a 450 nm via proyectores DMD, aislamiento líquido-líquido, ligas fotoquímicas M3) comparte el concepto de **litografía low-cost en entornos restrictidos**.
+- **3. Metodología de diseño de referencia:** Zeloof usó herramientas VLSI como **Magic** para diseño de layout (estilo full-custom, diseño hecho en estudio — útil de referencia para el diseño fotónico/óptico de OPGPU.
