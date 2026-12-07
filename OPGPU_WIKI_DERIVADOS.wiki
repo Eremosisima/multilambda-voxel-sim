@@ -1,0 +1,16 @@
+Esta es una especificación técnica abierta y divulgación de arte previo defensivo (Prior Art) publicada bajo licencia CC0 1.0 Universal para proyectos derivados posibles usando tècnicas diseñadas para el proyecto sin regalías de propiedad intelectual.[1]
+
+Parte I: Derivados Directos de la Plataforma Fotónica OPGPU
+
+• 1. Manufactura Continua «Rollo a Rollo» Interfacial: Reactor continuo de bajo costo (< 800 USD) basado en un «Sandwich de Densidad» y rejillas Talbot sincronizadas para películas flexibles.
+• 2. Biosensores Fotónicos de Onda Evanescente Desechables: Guías fluoradas sin recubrimiento superior en la zona de interacción para diagnóstico clínico sin electrónica integrada en el cartucho.
+• 3. Amplificadores Ópticos Integrados en Lámina (EDFA-on-a-Sheet): Integración de nanopartículas núcleo-coraza (<math>\text{NaYF}_4:\text{Yb}^{3+},\text{Er}^{3+}</math>) bombeadas a 980 nm para compensar pérdidas en la Banda C.
+• 4. Funciones Físicas No Clonables Ópticas (Optical PUFs): Autenticación de hardware mediante fluctuaciones térmicas capilares y dominios estocásticos de <math>\text{Sb}_2\text{S}_3</math>.
+• 5. Láminas Autorreparables (Vitrimeros) e Inmunes a Radiación: Incorporación de enlaces disulfuro dinámicos con capacidad de termorrecuperación y variantes aeroespaciales en fluido fluorocarbonado.
+
+Parte II: Proyectos Hermanos de Impacto Humanitario
+
+• 6. Membranas Biomiméticas de Desalinización Interfacial: Síntesis mediante polimerización interfacial y canales de nanotubos de carbono (SWCNT) para alta selectividad a baja presión.
+• 7. Electrolitos Sólidos Poliméricos para Baterías de Sodio-Ion: Matrices de PEGDA/TFEMA fotocuradas con sales <math>\text{NaTFSI}</math> y cerámicas NASICON libres de litio y cobalto.
+• 8. Biblioteca Abierta de Enzimas Sintéticas: Variantes de PETasas termoestables y anhidrasa carbónica diseñadas computacionalmente para biorremediación y captura de <math>\text{CO}_2</math>.
+• 9. Consorcios Microbianos para Fijación de Nitrógeno: Encapsulado de endófitos naturales con factores Nod para biofertilización en cereales.

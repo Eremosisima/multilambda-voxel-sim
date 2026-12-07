@@ -640,6 +640,25 @@ Para encapsular ópticamente las cuatro caras de cada canal (<math>n_{\text{core
 | '''Dominio Público (CC0 1.0)'''
 |}
 
+== Proyectos Derivados ==
+
+Especificación técnica abierta y divulgación de arte previo defensivo (''Prior Art'') bajo licencia CC0 1.0 Universal para proyectos derivados posibles usando técnicas diseñadas para el proyecto, sin regalías de propiedad intelectual. Página completa: [[Proyecto open photonic gpu derivados]].
+
+=== Parte I: Derivados Directos de la Plataforma Fotónica OPGPU ===
+
+# '''Manufactura Continua «Rollo a Rollo» Interfacial:''' Reactor continuo de bajo costo (< 800 USD) basado en un «Sandwich de Densidad» y rejillas Talbot sincronizadas para películas flexibles.
+# '''Biosensores Fotónicos de Onda Evanescente Desechables:''' Guías fluoradas sin recubrimiento superior en la zona de interacción para diagnóstico clínico sin electrónica integrada en el cartucho.
+# '''Amplificadores Ópticos Integrados en Lámina (EDFA-on-a-Sheet):''' Integración de nanopartículas núcleo-coraza (<math>\text{NaYF}_4:\text{Yb}^{3+},\text{Er}^{3+}</math>) bombeadas a 980 nm para compensar pérdidas en la Banda C.
+# '''Funciones Físicas No Clonables Ópticas (Optical PUFs):''' Autenticación de hardware mediante fluctuaciones térmicas capilares y dominios estocásticos de <math>\text{Sb}_2\text{S}_3</math>.
+# '''Láminas Autorreparables (Vitrimeros) e Inmunes a Radiación:''' Incorporación de enlaces disulfuro dinámicos con capacidad de termorrecuperación y variantes aeroespaciales en fluido fluorocarbonado.
+
+=== Parte II: Proyectos Hermanos de Impacto Humanitario ===
+
+# '''Membranas Biomiméticas de Desalinización Interfacial:''' Síntesis mediante polimerización interfacial y canales de nanotubos de carbono (SWCNT) para alta selectividad a baja presión.
+# '''Electrolitos Sólidos Poliméricos para Baterías de Sodio-Ion:''' Matrices de PEGDA/TFEMA fotocuradas con sales <math>\text{NaTFSI}</math> y cerámicas NASICON libres de litio y cobalto.
+# '''Biblioteca Abierta de Enzimas Sintéticas:''' Variantes de PETasas termoestables y anhidrasa carbónica diseñadas computacionalmente para biorremediación y captura de <math>\text{CO}_2</math>.
+# '''Consorcios Microbianos para Fijación de Nitrógeno:''' Encapsulado de endófitos naturales con factores Nod para biofertilización en cereales.
+
 == Véase también ==
 * [[Computación óptica]]
 * [[Fotónica de silicio]]
